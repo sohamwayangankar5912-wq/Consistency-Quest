@@ -1,0 +1,19 @@
+<!-- Streak Display -->
+<section class="streak-display">
+    <div class="streak-card fire">
+        <div class="streak-number" id="streakDays">0</div>
+        <div class="streak-label">🔥 Current Streak</div>
+    </div>
+    <div class="streak-card">
+        <div class="streak-number" id="longestStreak">0</div>
+        <div class="streak-label">🏆 Longest Streak</div>
+    </div>
+    <div class="streak-card">
+        <div class="streak-number" id="totalCompleted">0</div>
+        <div class="streak-label">✅ Tasks Done</div>
+    </div>
+    <div class="streak-card">
+        <div class="streak-number" id="totalDays">0</div>
+        <div class="streak-label">📅 Active Days</div>
+    </div>
+</section>

@@ -1,0 +1,9 @@
+      <!-- Rewards Section -->
+            <section class="rewards-section">
+                <h2 class="section-title">🎁 Rewards Shop</h2>
+                <div id="rewardsList"></div>
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 12px;" onclick="openRewardModal()">
+                    + Add Custom Reward
+                </button>
+            </section>
+        </div>

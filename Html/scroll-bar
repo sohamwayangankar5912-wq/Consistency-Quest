@@ -1,0 +1,33 @@
+<!-- Replace your current <header> in index.html with this updated one: -->
+<header>
+    <div class="logo">
+        <div class="logo-icon">🎯</div>
+        <div>
+            <h1>Consistency Quest</h1>
+            <small style="opacity: 0.8">Build habits, achieve dreams</small>
+        </div>
+    </div>
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-icon">💎</span>
+            <div>
+                <div class="stat-value" id="totalGems">0</div>
+                <div class="stat-label">Gems</div>
+            </div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon">🔥</span>
+            <div>
+                <div class="stat-value" id="currentStreak">0</div>
+                <div class="stat-label">Day Streak</div>
+            </div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon">🛡️</span>
+            <div>
+                <div class="stat-value" id="mercyDays">0</div>
+                <div class="stat-label">Mercy Days</div>
+            </div>
+        </div>
+    </div>
+</header>

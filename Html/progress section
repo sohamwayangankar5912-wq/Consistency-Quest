@@ -1,0 +1,11 @@
+<!-- Progress Section -->
+<section class="progress-section">
+    <h2 class="section-title">📊 Today's Progress</h2>
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar" style="width: 0%">0%</div>
+    </div>
+    <div class="progress-stats">
+        <span id="progressText">0 of 0 tasks completed</span>
+        <span id="gemsToday">+0 gems earned today</span>
+    </div>
+</section>

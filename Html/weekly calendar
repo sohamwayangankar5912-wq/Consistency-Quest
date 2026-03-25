@@ -1,0 +1,5 @@
+ <!-- Weekly Calendar -->
+        <section class="progress-section">
+            <h2 class="section-title">📅 This Week</h2>
+            <div class="calendar-week" id="weekCalendar"></div>
+        </section>

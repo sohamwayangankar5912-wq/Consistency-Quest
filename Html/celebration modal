@@ -1,0 +1,7 @@
+<!-- Celebration Modal -->
+<div class="celebration" id="celebration">
+    <div class="celebration-icon">🎉</div>
+    <h2 id="celebrationTitle">Task Complete!</h2>
+    <p class="celebration-gems" id="celebrationGems">+10 💎</p>
+    <button class="btn btn-primary" onclick="closeCelebration()">Awesome!</button>
+</div>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consistency Quest - Achieve Your Dreams</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- External CSS Style Links -->
+    <link rel="stylesheet" href="./CSS/base.css">
+    <link rel="stylesheet" href="./CSS/Grid layout.css">
+    <link rel="stylesheet" href="./CSS/Header.css">
+    <link rel="stylesheet" href="./CSS/Mercy days.css">
+    <link rel="stylesheet" href="./CSS/Notification toast.css">
+    <link rel="stylesheet" href="./CSS/Responsive.css">
+    <link rel="stylesheet" href="./CSS/calender dot.css">
+    <link rel="stylesheet" href="./CSS/celebration.css">
+    <link rel="stylesheet" href="./CSS/empty state.css">
+    <link rel="stylesheet" href="./CSS/goals list.css">
+    <link rel="stylesheet" href="./CSS/heat map.css">
+    <link rel="stylesheet" href="./CSS/main focus.css">
+    <link rel="stylesheet" href="./CSS/modal.css">
+    <link rel="stylesheet" href="./CSS/progress stection.css">
+    <link rel="stylesheet" href="./CSS/reward section.css">
+    <link rel="stylesheet" href="./CSS/scroll bar .css">
+    <link rel="stylesheet" href="./CSS/streak display.css">
+</head>
+
+<body>
+    <div class="container">
+        <!--This is the consistent quest -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">🎯</div>
+                <div>
+                    <h1>Consistency Quest</h1>
+                    <small style="opacity: 0.8">Build habits, achieve dreams</small>
+                </div>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-icon">💎</span>
+                    <div>
+                        <div class="stat-value" id="totalGems">0</div>
+                        <div class="stat-label">Gems</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">🔥</span>
+                    <div>
+                        <div class="stat-value" id="currentStreak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">🛡️</span>
+                    <div>
+                        <div class="stat-value" id="mercyDays">0</div>
+                        <div class="stat-label">Mercy Days</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Task of the Moment -->
+        <section class="focus-section" id="focusSection">
+            <div class="focus-label">⚡ Task of the Moment</div>
+            <div class="focus-task" id="focusTask">Set your first goal to begin!</div>
+            <div class="focus-habit-stack" id="focusHabitStack"></div>
+            <div class="focus-timer" id="focusTimer">00:00</div>
+            <div class="focus-actions">
+                <button class="btn btn-primary" id="startTimerBtn" onclick="toggleTimer()">
+                    ▶️ Start Focus
+                </button>
+                <button class="btn btn-success" onclick="completeCurrentTask()">
+                    ✓ Mark Complete
+                </button>
+                <button class="btn btn-secondary" onclick="skipTask()">
+                    ⏭️ Skip
+                </button>
+            </div>
+        </section>
+
+        <!-- Streak Display -->
+        <section class="streak-display">
+            <div class="streak-card fire">
+                <div class="streak-number" id="streakDays">0</div>
+                <div class="streak-label">🔥 Current Streak</div>
+            </div>
+            <div class="streak-card">
+                <div class="streak-number" id="longestStreak">0</div>
+                <div class="streak-label">🏆 Longest Streak</div>
+            </div>
+            <div class="streak-card">
+                <div class="streak-number" id="totalCompleted">0</div>
+                <div class="streak-label">✅ Tasks Done</div>
+            </div>
+            <div class="streak-card">
+                <div class="streak-number" id="totalDays">0</div>
+                <div class="streak-label">📅 Active Days</div>
+            </div>
+        </section>
+
+        <!-- Weekly Calendar -->
+        <section class="progress-section">
+            <h2 class="section-title">📅 This Week</h2>
+            <div class="calendar-week" id="weekCalendar"></div>
+        </section>
+
+        <!-- Progress Section -->
+        <section class="progress-section">
+            <h2 class="section-title">📊 Today's Progress</h2>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%">0%</div>
+            </div>
+            <div class="progress-stats">
+                <span id="progressText">0 of 0 tasks completed</span>
+                <span id="gemsToday">+0 gems earned today</span>
+            </div>
+        </section>
+
+        <!-- Heat Map -->
+        <section class="heatmap-section">
+            <h2 class="section-title">📈 Consistency Heat Map</h2>
+            <div class="heatmap-container">
+                <canvas id="heatmapChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Grid: Goals & Rewards -->
+        <div class="grid-2">
+            <!-- Goals List -->
+            <section class="goals-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <h2 class="section-title" style="margin-bottom: 0;">🎯 Your Goals</h2>
+                    <button class="btn btn-primary" onclick="openGoalModal()">+ Add Goal</button>
+                </div>
+                <div id="goalsList">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🎯</div>
+                        <p>No goals yet. Add your first goal to start your journey!</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Rewards Section -->
+            <section class="rewards-section">
+                <h2 class="section-title">🎁 Rewards Shop</h2>
+                <div id="rewardsList"></div>
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 12px;" onclick="openRewardModal()">
+                    + Add Custom Reward
+                </button>
+            </section>
+        </div>
+
+        <!-- Mercy Days Section -->
+        <section class="mercy-section" id="mercySection" style="display: none;">
+            <div class="mercy-info">
+                <div class="mercy-text">
+                    <h3>🛡️ Streak in Danger!</h3>
+                    <p>You missed yesterday. Use a Mercy Day to save your streak!</p>
+                </div>
+                <div>
+                    <div class="mercy-cost">
+                        <span>Cost: 50</span>
+                        <span>💎</span>
+                    </div>
+                    <button class="btn btn-warning" onclick="useMercyDay()" style="margin-top: 8px;">
+                        Use Mercy Day
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Add Goal Modal -->
+    <div class="modal-overlay" id="goalModal">
+        <div class="modal">
+            <h2>🎯 Set a New Goal</h2>
+            <form id="goalForm" onsubmit="saveGoal(event)">
+                <div class="form-group">
+                    <label for="goalTitle">What's your goal?</label>
+                    <input type="text" id="goalTitle" placeholder="e.g., Learn Spanish, Exercise, Read" required>
+                </div>
+                <div class="form-group">
+                    <label for="goalDuration">Daily commitment (minutes)</label>
+                    <input type="number" id="goalDuration" value="20" min="5" max="180" required>
+                </div>
+                <div class="form-group">
+                    <label for="goalTarget">Target days to complete</label>
+                    <input type="number" id="goalTarget" value="30" min="7" max="365" required>
+                    <small>Set a target to track your overall progress</small>
+                </div>
+                <div class="form-group">
+                    <label for="habitStack">Habit Stack: When will you do this?</label>
+                    <select id="habitStack">
+                        <option value="morning">After I wake up</option>
+                        <option value="breakfast">After breakfast</option>
+                        <option value="lunch">After lunch</option>
+                        <option value="afternoon">In the afternoon</option>
+                        <option value="dinner">After dinner</option>
+                        <option value="evening">Before bed</option>
+                        <option value="custom">Custom trigger...</option>
+                    </select>
+                </div>
+                <div class="form-group" id="customHabitGroup" style="display: none;">
+                    <label for="customHabit">Custom habit trigger</label>
+                    <input type="text" id="customHabit" placeholder="e.g., After my morning coffee">
+                </div>
+                <div class="habit-stack-preview" id="habitPreview">
+                    <strong>Your habit:</strong>
+                    <p id="habitPreviewText">"After I wake up, I will work on this goal for 20 minutes."</p>
+                </div>
+                <div class="form-group">
+                    <label for="goalGems">Gems earned on completion</label>
+                    <input type="number" id="goalGems" value="10" min="5" max="100">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeGoalModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Goal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Reward Modal -->
+    <div class="modal-overlay" id="rewardModal">
+        <div class="modal">
+            <h2>🎁 Add a Reward</h2>
+            <form id="rewardForm" onsubmit="saveReward(event)">
+                <div class="form-group">
+                    <label for="rewardName">Reward name</label>
+                    <input type="text" id="rewardName" placeholder="e.g., Watch a movie, Gaming session" required>
+                </div>
+                <div class="form-group">
+                    <label for="rewardIcon">Choose an icon</label>
+                    <select id="rewardIcon">
+                        <option value="🍕">🍕 Snack</option>
+                        <option value="🎮">🎮 Gaming</option>
+                        <option value="📺">📺 TV/Movie</option>
+                        <option value="☕">☕ Coffee/Tea</option>
+                        <option value="🍦">🍦 Dessert</option>
+                        <option value="🎵">🎵 Music Break</option>
+                        <option value="🚶">🚶 Walk</option>
+                        <option value="📱">📱 Social Media</option>
+                        <option value="🛋️">🛋️ Relaxation</option>
+                        <option value="🎉">🎉 Celebration</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rewardCost">Cost (gems)</label>
+                    <input type="number" id="rewardCost" value="30" min="10" max="500" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeRewardModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Reward</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Celebration Modal -->
+    <div class="celebration" id="celebration">
+        <div class="celebration-icon">🎉</div>
+        <h2 id="celebrationTitle">Task Complete!</h2>
+        <p class="celebration-gems" id="celebrationGems">+10 💎</p>
+        <button class="btn btn-primary" onclick="closeCelebration()">Awesome!</button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">✓</span>
+        <span id="toastMessage">Action completed!</span>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="./javascript/Main.js"></script>
+</body>
+
+</html>

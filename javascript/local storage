@@ -1,0 +1,18 @@
+    // ============ LOCAL STORAGE ============
+        function saveData() {
+            localStorage.setItem('consistencyQuestData', JSON.stringify(data));
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('consistencyQuestData');
+            if (saved) {
+                data = JSON.parse(saved);
+                // Ensure rewards have defaults if empty
+                if (!data.rewards || data.rewards.length === 0) {
+                    data.rewards = [...DEFAULT_REWARDS];
+                }
+                if (!data.dailyProgress) {
+                    data.dailyProgress = {};
+                }
+            }
+        }

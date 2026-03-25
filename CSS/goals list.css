@@ -1,0 +1,99 @@
+        .goals-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .goal-item {
+            background: var(--bg-card-hover);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .goal-item:hover {
+            transform: translateX(4px);
+        }
+
+        .goal-item.completed {
+            opacity: 0.6;
+        }
+
+        .goal-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .goal-checkbox.checked {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .goal-content {
+            flex: 1;
+        }
+
+        .goal-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .goal-habit-stack {
+            font-size: 0.8rem;
+            color: var(--secondary);
+        }
+
+        .goal-meta {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .goal-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-icon.delete {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .btn-icon.delete:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-icon.focus {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary);
+        }
+
+        .btn-icon.focus:hover {
+            background: var(--primary);
+            color: white;
+        }

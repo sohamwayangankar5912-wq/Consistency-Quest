@@ -1,0 +1,35 @@
+<!-- Add Reward Modal -->
+<div class="modal-overlay" id="rewardModal">
+    <div class="modal">
+        <h2>🎁 Add a Reward</h2>
+        <form id="rewardForm" onsubmit="saveReward(event)">
+            <div class="form-group">
+                <label for="rewardName">Reward name</label>
+                <input type="text" id="rewardName" placeholder="e.g., Watch a movie, Gaming session" required>
+            </div>
+            <div class="form-group">
+                <label for="rewardIcon">Choose an icon</label>
+                <select id="rewardIcon">
+                    <option value="🍕">🍕 Snack</option>
+                    <option value="🎮">🎮 Gaming</option>
+                    <option value="📺">📺 TV/Movie</option>
+                    <option value="☕">☕ Coffee/Tea</option>
+                    <option value="🍦">🍦 Dessert</option>
+                    <option value="🎵">🎵 Music Break</option>
+                    <option value="🚶">🚶 Walk</option>
+                    <option value="📱">📱 Social Media</option>
+                    <option value="🛋️">🛋️ Relaxation</option>
+                    <option value="🎉">🎉 Celebration</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="rewardCost">Cost (gems)</label>
+                <input type="number" id="rewardCost" value="30" min="10" max="500" required>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeRewardModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Add Reward</button>
+            </div>
+        </form>
+    </div>
+</div>

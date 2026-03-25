@@ -1,0 +1,40 @@
+  .rewards-section {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 24px;
+  }
+
+  .reward-item {
+      background: var(--bg-card-hover);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+  }
+
+  .reward-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+  }
+
+  .reward-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--secondary), #d97706);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+  }
+
+  .reward-cost {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--secondary);
+      font-weight: 600;
+  }

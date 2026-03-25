@@ -1,0 +1,10 @@
+.heatmap-section {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.heatmap-container {
+    height: 300px;
+}

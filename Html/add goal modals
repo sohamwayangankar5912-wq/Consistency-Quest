@@ -1,0 +1,49 @@
+<!-- Add Goal Modal -->
+<div class="modal-overlay" id="goalModal">
+    <div class="modal">
+        <h2>🎯 Set a New Goal</h2>
+        <form id="goalForm" onsubmit="saveGoal(event)">
+            <div class="form-group">
+                <label for="goalTitle">What's your goal?</label>
+                <input type="text" id="goalTitle" placeholder="e.g., Learn Spanish, Exercise, Read" required>
+            </div>
+            <div class="form-group">
+                <label for="goalDuration">Daily commitment (minutes)</label>
+                <input type="number" id="goalDuration" value="20" min="5" max="180" required>
+            </div>
+            <div class="form-group">
+                <label for="goalTarget">Target days to complete</label>
+                <input type="number" id="goalTarget" value="30" min="7" max="365" required>
+                <small>Set a target to track your overall progress</small>
+            </div>
+            <div class="form-group">
+                <label for="habitStack">Habit Stack: When will you do this?</label>
+                <select id="habitStack">
+                    <option value="morning">After I wake up</option>
+                    <option value="breakfast">After breakfast</option>
+                    <option value="lunch">After lunch</option>
+                    <option value="afternoon">In the afternoon</option>
+                    <option value="dinner">After dinner</option>
+                    <option value="evening">Before bed</option>
+                    <option value="custom">Custom trigger...</option>
+                </select>
+            </div>
+            <div class="form-group" id="customHabitGroup" style="display: none;">
+                <label for="customHabit">Custom habit trigger</label>
+                <input type="text" id="customHabit" placeholder="e.g., After my morning coffee">
+            </div>
+            <div class="habit-stack-preview" id="habitPreview">
+                <strong>Your habit:</strong>
+                <p id="habitPreviewText">"After I wake up, I will work on this goal for 20 minutes."</p>
+            </div>
+            <div class="form-group">
+                <label for="goalGems">Gems earned on completion</label>
+                <input type="number" id="goalGems" value="10" min="5" max="100">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeGoalModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Create Goal</button>
+            </div>
+        </form>
+    </div>
+</div>

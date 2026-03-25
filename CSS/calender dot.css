@@ -1,0 +1,35 @@
+.calendar-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    background: var(--bg-card-hover);
+}
+
+.calendar-day.completed {
+    background: var(--success);
+}
+
+.calendar-day.missed {
+    background: var(--danger);
+}
+
+.calendar-day.today {
+    border: 2px solid var(--primary);
+}
+
+.calendar-day-label {
+    font-size: 0.6rem;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+}

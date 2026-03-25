@@ -1,0 +1,18 @@
+<!-- Focus Section - Task of the Moment -->
+<section class="focus-section" id="focusSection">
+    <div class="focus-label">⚡ Task of the Moment</div>
+    <div class="focus-task" id="focusTask">Set your first goal to begin!</div>
+    <div class="focus-habit-stack" id="focusHabitStack"></div>
+    <div class="focus-timer" id="focusTimer">00:00</div>
+    <div class="focus-actions">
+        <button class="btn btn-primary" id="startTimerBtn" onclick="toggleTimer()">
+            ▶️ Start Focus
+        </button>
+        <button class="btn btn-success" onclick="completeCurrentTask()">
+            ✓ Mark Complete
+        </button>
+        <button class="btn btn-secondary" onclick="skipTask()">
+            ⏭️ Skip
+        </button>
+    </div>
+</section>

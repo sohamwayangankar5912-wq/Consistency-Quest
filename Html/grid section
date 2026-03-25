@@ -1,0 +1,15 @@
+<!-- Grid: Goals & Rewards -->
+<div class="grid-2">
+    <!-- Goals List -->
+    <section class="goals-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h2 class="section-title" style="margin-bottom: 0;">🎯 Your Goals</h2>
+            <button class="btn btn-primary" onclick="openGoalModal()">+ Add Goal</button>
+        </div>
+        <div id="goalsList">
+            <div class="empty-state">
+                <div class="empty-state-icon">🎯</div>
+                <p>No goals yet. Add your first goal to start your journey!</p>
+            </div>
+        </div>
+    </section>

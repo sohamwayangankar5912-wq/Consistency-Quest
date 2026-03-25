@@ -1,0 +1,19 @@
+/* Responsive Design for Tablets and Mobile Devices */
+@media (max-width: 768px) {
+    .focus-task {
+        font-size: 1.5rem;
+    }
+
+    .focus-timer {
+        font-size: 2rem;
+    }
+
+    .stats-bar {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .streak-number {
+        font-size: 2rem;
+    }
+}
